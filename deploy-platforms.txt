@@ -1,0 +1,23 @@
+Plateformes adaptées SaaS (process long + WebSocket + Chromium + disque pour la session WA)
+==========================================================================================
+
+1) Railway (https://railway.app) — recommandé pour démarrer vite
+   - New Project → Deploy from GitHub → choisir ce repo, Root Directory: backend
+   - Ou: deploy depuis ce dossier avec le Dockerfile
+   - Variables d’environnement: voir env.example.txt + CORS_ORIGIN + WA_DATA_PATH
+   - Volume: ajouter un volume monté sur /data puis WA_DATA_PATH=/data/wwebjs_auth
+   - Plan payant souvent nécessaire pour assez de RAM (Chromium ~512 Mo+)
+
+2) Render (https://render.com)
+   - New Web Service → Docker, root backend/
+   - Activer Persistent Disk et monter sur /data, WA_DATA_PATH=/data/wwebjs_auth
+
+3) Fly.io (https://fly.io)
+   - Machines + volume persistant, bon pour multi-régions plus tard
+
+4) VPS (Hetzner, DigitalOcean, etc.) + Docker Compose
+   - Contrôle total, idéal si tu monétises et tu veux un coût fixe
+
+Socket.io: le client Vercel doit utiliser VITE_SOCKET_URL = URL HTTPS publique de ce backend.
+
+CORS: définir CORS_ORIGIN=https://ton-app.vercel.app (sans slash final) ou plusieurs URLs séparées par des virgules.
